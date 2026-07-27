@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="placementApp">
+<head>
+<meta charset="UTF-8">
+<title>Student Placement Portal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body ng-controller="MainCtrl as vm">
+
+<header>
+  <div>
+    <h1>🎓 Student Placement Portal</h1>
+    <p>Track students, drives &amp; placement status in one place</p>
+  </div>
+  <div style="font-size:13px;color:#b7c2e6;">{{vm.today}}</div>
+</header>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="stat-card"><div class="num">{{vm.students.length}}</div><div class="lbl">Total Students</div></div>
+    <div class="stat-card"><div class="num">{{vm.countByStatus('Placed')}}</div><div class="lbl">Placed</div></div>
+    <div class="stat-card"><div class="num">{{vm.countByStatus('In Process')}}</div><div class="lbl">In Process</div></div>
+    <div class="stat-card"><div class="num">{{vm.drives.length}}</div><div class="lbl">Active Drives</div></div>
+  </div>
+
+  <div class="tabs">
+    <button ng-class="{active: vm.tab==='students'}" ng-click="vm.tab='students'">Students</button>
+    <button ng-class="{active: vm.tab==='drives'}" ng-click="vm.tab='drives'">Placement Drives</button>
+  </div>
+
+  <!-- STUDENTS TAB -->
+  <div ng-show="vm.tab==='students'">
+    <div class="card">
+      <h2>{{vm.editingStudent ? 'Edit Student' : 'Add Student'}}</h2>
+      <form ng-submit="vm.saveStudent()">
+        <div class="form-grid">
+          <div><label>Name</label><input type="text" ng-model="vm.studentForm.name" required></div>
+          <div><label>Roll No</label><input type="text" ng-model="vm.studentForm.roll" required></div>
+          <div><label>Branch</label>
+            <select ng-model="vm.studentForm.branch" required>
+              <option value="">Select</option>
+              <option>Cloud Computing</option>
+              <option>Computer Science</option>
+              <option>IT</option>
+              <option>Mechanical</option>
+              <option>Civil</option>
+              <option>Electrical</option>
+            </select>
+          </div>
+          <div><label>CGPA</label><input type="number" step="0.01" min="0" max="10" ng-model="vm.studentForm.cgpa" required></div>
+          <div><label>Status</label>
+            <select ng-model="vm.studentForm.status" required>
+              <option>Not Placed</option>
+              <option>In Process</option>
+              <option>Placed</option>
+            </select>
+          </div>
+          <div><label>Company (if placed)</label><input type="text" ng-model="vm.studentForm.company"></div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn">{{vm.editingStudent ? 'Update Student' : 'Add Student'}}</button>
+          <button type="button" class="btn secondary" ng-if="vm.editingStudent" ng-click="vm.cancelEdit()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Student List</h2>
+      <div class="filters">
+        <input type="text" placeholder="Search by name or roll..." ng-model="vm.search">
+        <select ng-model="vm.filterBranch">
+          <option value="">All Branches</option>
+          <option ng-repeat="b in vm.branches">{{b}}</option>
+        </select>
+        <select ng-model="vm.filterStatus">
+          <option value="">All Status</option>
+          <option>Placed</option>
+          <option>In Process</option>
+          <option>Not Placed</option>
+        </select>
+      </div>
+      <table>
+        <tr>
+          <th>Name</th><th>Roll No</th><th>Branch</th><th>CGPA</th><th>Status</th><th>Company</th><th>Actions</th>
+        </tr>
+        <tr ng-repeat="s in vm.students | filter:vm.studentFilter() | filter:{branch: vm.filterBranch, status: vm.filterStatus}">
+          <td>{{s.name}}</td>
+          <td>{{s.roll}}</td>
+          <td>{{s.branch}}</td>
+          <td>{{s.cgpa}}</td>
+          <td>
+            <span class="badge" ng-class="{placed:s.status==='Placed', notplaced:s.status==='Not Placed', process:s.status==='In Process'}">{{s.status}}</span>
+          </td>
+          <td>{{s.company || '—'}}</td>
+          <td>
+            <span class="action-link" ng-click="vm.editStudent(s)">Edit</span>
+            <span class="action-link del" ng-click="vm.deleteStudent(s)">Delete</span>
+          </td>
+        </tr>
+      </table>
+      <div class="empty" ng-if="(vm.students | filter:vm.studentFilter() | filter:{branch: vm.filterBranch, status: vm.filterStatus}).length === 0">
+        No students found.
+      </div>
+    </div>
+  </div>
+
+  <!-- DRIVES TAB -->
+  <div ng-show="vm.tab==='drives'">
+    <div class="card">
+      <h2>{{vm.editingDrive ? 'Edit Drive' : 'Add Placement Drive'}}</h2>
+      <form ng-submit="vm.saveDrive()">
+        <div class="form-grid">
+          <div><label>Company Name</label><input type="text" ng-model="vm.driveForm.company" required></div>
+          <div><label>Role Offered</label><input type="text" ng-model="vm.driveForm.role" required></div>
+          <div><label>Package (LPA)</label><input type="number" step="0.1" ng-model="vm.driveForm.package" required></div>
+          <div><label>Drive Date</label><input type="date" ng-model="vm.driveForm.date" required></div>
+          <div><label>Eligible Branch</label>
+            <select ng-model="vm.driveForm.branch" required>
+              <option value="">Any Branch</option>
+              <option ng-repeat="b in vm.branches">{{b}}</option>
+            </select>
+          </div>
+          <div><label>Min CGPA</label><input type="number" step="0.1" ng-model="vm.driveForm.minCgpa"></div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn">{{vm.editingDrive ? 'Update Drive' : 'Add Drive'}}</button>
+          <button type="button" class="btn secondary" ng-if="vm.editingDrive" ng-click="vm.cancelDriveEdit()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Upcoming / Past Drives</h2>
+      <table>
+        <tr><th>Company</th><th>Role</th><th>Package</th><th>Date</th><th>Branch</th><th>Min CGPA</th><th>Actions</th></tr>
+        <tr ng-repeat="d in vm.drives | orderBy:'date'">
+          <td>{{d.company}}</td>
+          <td>{{d.role}}</td>
+          <td>{{d.package}} LPA</td>
+          <td>{{d.date}}</td>
+          <td>{{d.branch || 'Any'}}</td>
+          <td>{{d.minCgpa || '—'}}</td>
+          <td>
+            <span class="action-link" ng-click="vm.editDrive(d)">Edit</span>
+            <span class="action-link del" ng-click="vm.deleteDrive(d)">Delete</span>
+          </td>
+        </tr>
+      </table>
+      <div class="empty" ng-if="vm.drives.length === 0">No drives added yet.</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
