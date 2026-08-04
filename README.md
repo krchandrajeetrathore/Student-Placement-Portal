@@ -17,7 +17,9 @@
 
 ## Project Structure
   ├── index.html # Main HTML structure
+  
   ├── style.css # Styling
+  
   └── app.js # Controller, service and API logic
 
 
