@@ -1,43 +1,44 @@
-Student Placement Portal
+# Student Placement Portal
+   A simple web app built with AngularJS to manage student placement records and company drives for a college. Made this to replace the usual Excel sheet tracking  with something centralized and real-time.
 
-A web application built with AngularJS to help colleges manage student placement records and company drives — replacing manual, Excel-based tracking with a centralized, real-time system.
+## Features
+  - Add, edit and delete student records (name, roll no, branch, CGPA, status)
+  - Track placement drives — company, role, package, date, eligibility
+  - Status badges for Placed / In Process / Not Placed  
+  - Search and filter students by name, roll number, branch or status
+  - Dashboard showing live counts — total students, placed, active drives
+  - Data is stored using a REST API so nothing is lost on refresh
 
-🚀 Features
-Student Management — Add, edit, and delete student records (name, roll no, branch, CGPA, status)
-Placement Drive Tracking — Log company drives with role, package, date, and eligibility
-Live Status Badges — Color-coded indicators: Placed / In Process / Not Placed
-Search & Filter — Instantly find students by name, roll number, branch, or status
-Live Dashboard — Real-time counts of total students, placed students, and active drives
-REST API Integration — Data is fetched and saved via $http, so it persists on refresh
-🛠️ Tech Stack
-AngularJS 1.x — Frontend framework (two-way data binding, SPA structure)
-HTML5 / CSS3 — Structure and responsive styling
-$http Service — For GET / POST / PUT / DELETE requests
-MockAPI — REST API backend for storing student data
-📂 Project Structure
-├── index.html      # Main HTML structure
-├── style.css       # Styling
-└── app.js          # AngularJS controller, service & API logic
- How to Run
-Clone this repository
-bash
-   git clone <your-repo-url>
-Open index.html directly in your browser — no server setup required, since data is fetched from a live REST API. 
-API
+## Tech Stack
+  - AngularJS 1.x
+  - HTML5 / CSS3
+  - $http service for GET / POST / PUT / DELETE requests
+  - MockAPI as the backend
 
-Student data is managed through a REST API (MockAPI) with the following operations:
+## Project Structure
+  ├── index.html # Main HTML structure
+  ├── style.css # Styling
+  └── app.js # Controller, service and API logic
 
-Method	Description
-GET	Fetch all students
-POST	Add a new student
-PUT	Update a student
-DELETE	Delete a student
-  Future Scope
-Full backend with Node.js + MongoDB for production use
-Login system with role-based access (student / placement cell / recruiter)
-Resume upload & auto-shortlisting
-Email/SMS notifications for upcoming drives
-Placement analytics (branch-wise %, package trends)
-About
 
-Built as a academic project for B.Tech (Cloud Computing) — Parul Institute of Engineering and Technology.
+## How to Run
+1. Clone the repo  https://github.com/krchandrajeetrathore/Student-Placement-Portal
+2. Just open `index.html` in your browser. No server setup needed, it fetches data from a live API.
+
+## API
+| Method | Description |
+|--------|-------------|
+| GET    | Fetch all students |
+| POST   | Add a new student |
+| PUT    | Update a student |
+| DELETE | Delete a student |
+
+## What's Next
+- Proper backend with Node.js + MongoDB
+- Login system (student / placement cell / recruiter)
+- Resume upload
+- Notifications for upcoming drives
+- Basic analytics (branch-wise placement %, package trends)
+
+## About
+  Built as an academic project for B.Tech (Cloud Computing) at Parul Institute of Engineering and Technology.
